@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  iris-api:
+    build: .
+    container_name: iris_classifier
+    ports:
+      - "5001:5000"
+    volumes:
+      - model-data:/app
+    environment:
+      - FLASK_ENV=production
+    restart: unless-stopped
+
+volumes:
+  model-data:
